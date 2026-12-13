@@ -1,0 +1,46 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Gloria+Hallelujah&family=Share+Tech+Mono&display=swap");
+.th{position:relative}.thbg{position:fixed;inset:0;z-index:-1;background-size:cover;background-position:center}
+.realcov{padding:0!important;overflow:hidden;display:block!important}.realcov img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+body:has(.th) #stars{display:none}
+/* --- 'SORRY' (AGAM Demos): oscuridad casi total, una luz azul --- */
+body:has(.th-sorry){background:#030306!important;color:#d9dcef}
+.th-sorry .thbg{opacity:.22;filter:blur(18px) brightness(.7)}
+.th-sorry:before{content:"";position:fixed;left:8%;top:28%;width:38vmin;height:38vmin;z-index:-1;border-radius:50%;background:radial-gradient(circle,#3e4dff88,#2a1fff22 45%,transparent 70%);filter:blur(10px);animation:sbl 5s ease-in-out infinite}
+@keyframes sbl{50%{opacity:.35;transform:scale(.92)}}
+.th-sorry:after{content:"";position:fixed;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#3e4dff,#ff3e9a 40%,#3e4dff);box-shadow:0 0 18px #3e4dff}
+.th-sorry h1,.th-sorry h2{font-family:"Caveat Brush",cursive!important;font-style:normal!important;color:#f2f2f2;letter-spacing:.03em;text-shadow:0 0 18px #3e4dff66!important}
+.th-sorry h1{font-size:clamp(3.5rem,9vw,7rem)}.th-sorry h1:before{content:"'"}.th-sorry h1:after{content:"'"}
+.th-sorry .realcov{border:0;box-shadow:0 0 0 1px #ffffff14,0 0 80px #3e4dff40;filter:contrast(1.05)}
+.th-sorry .panel{background:#0a0a14cc!important;border:1px solid #ffffff10!important;border-radius:2px!important;box-shadow:none!important}
+.th-sorry .win:before{background:#0d0d1a!important;color:#6c74ff!important;content:"·  sorry"!important;font-family:"Caveat Brush"!important;font-size:1.1rem!important}
+.th-sorry .ban{background:#0d0d1a;border-color:#3e4dff;color:#aeb4ff}.th-sorry dd{color:#fff}.th-sorry .m,.th-sorry dt{color:#6c74ff!important}
+.th-sorry .lead,.th-sorry p,.th-sorry li{color:#c5c8dd}
+/* --- Juan is Dead: tiza, pastel sobreexpuesto --- */
+body:has(.th-jid){background:#fff4ea!important;color:#2b1d3d}
+.th-jid .thbg{opacity:.55;filter:saturate(1.5) blur(2px)}
+.th-jid:before{content:"✶";position:fixed;left:6%;bottom:12%;font-size:7rem;color:#ff6a8b;z-index:-1;text-shadow:0 0 20px #ffc36b;animation:spk 3s ease-in-out infinite}
+@keyframes spk{50%{transform:rotate(25deg) scale(1.15);color:#ffb347}}
+.th-jid h1,.th-jid h2,.th-jid h3{font-family:"Gloria Hallelujah",cursive!important;font-style:normal!important;color:#2b1d3d!important;text-shadow:2px 2px 0 #ff7fa8,4px 4px 0 #c6f26b!important}
+.th-jid h1{transform:rotate(-2deg)}
+.th-jid .realcov{transform:rotate(2.5deg);border:10px solid #fffdf6;box-shadow:0 18px 40px #6b2e5a55}
+.th-jid .panel{background:#fffdf6e8!important;border:3px solid #2b1d3d!important;border-radius:18px 6px 22px 8px/8px 20px 6px 18px!important;box-shadow:6px 6px 0 #ff7fa8,12px 12px 0 #2f8f8a!important;transform:rotate(-.4deg)}
+.th-jid .panel:nth-child(even){transform:rotate(.5deg)}
+.th-jid .win:before{background:repeating-linear-gradient(90deg,#ff7fa8 0 20px,#c6f26b 20px 40px,#6fd3d0 40px 60px)!important;color:#2b1d3d!important;content:"✶ juan is dead ✶"!important;font-family:"Gloria Hallelujah"!important}
+.th-jid .ban{background:#fff;border:2px dashed #ff6a8b;color:#2b1d3d}.th-jid p,.th-jid li,.th-jid dd,.th-jid .lead{color:#2b1d3d!important}.th-jid .m,.th-jid dt,.th-jid .crumbs a{color:#a3357a!important}
+.th-jid .card{background:#fff!important;border:2px solid #2b1d3d!important}
+/* --- (;´༎ຶٹ༎ຶ;): cian, negro y rojo, sueño bajo el agua --- */
+body:has(.th-ep){background:#020a0c!important;color:#c9fbff}
+.th-ep .thbg{opacity:.3;filter:saturate(1.4) contrast(1.3);animation:wv 8s ease-in-out infinite alternate}
+@keyframes wv{to{transform:scale(1.06) skewX(1.5deg)}}
+.th-ep:before{content:"";position:fixed;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,#00e5ff0d 0 2px,transparent 2px 6px),linear-gradient(transparent 70%,#4a000a66);pointer-events:none}
+.th-ep:after{content:"☹︎  𓇢𓆸  ✿︎  ★★★  𓃗";position:fixed;right:-2rem;top:20%;writing-mode:vertical-rl;font-size:2.5rem;color:#00e5ff22;z-index:-1;letter-spacing:1.5rem}
+.th-ep h1,.th-ep h2{font-family:"Share Tech Mono",monospace!important;font-style:normal!important;color:#7ff6ff!important;text-shadow:3px 0 #b3001b,-2px 0 #00e5ff,0 0 24px #00e5ff88!important}
+.th-ep h1{font-size:clamp(3rem,9vw,6.5rem);animation:epg 4s steps(1) infinite}@keyframes epg{0%,92%{transform:none}93%{transform:translateX(-4px) skewX(8deg)}95%{transform:translateX(3px)}}
+.th-ep .realcov{border:1px solid #00e5ff55;box-shadow:0 0 60px #00e5ff44,0 30px 0 -10px #b3001b55;-webkit-box-reflect:below 4px linear-gradient(transparent 60%,#0004)}
+.th-ep .panel{background:#011418d9!important;border:1px solid #00e5ff33!important;border-left:3px solid #b3001b!important;border-radius:0!important}
+.th-ep .win:before{background:linear-gradient(90deg,#b3001b,#011418 40%,#00e5ff55)!important;content:"(;´༎ຶٹ༎ຶ;)  ·  sueño fragmentado"!important;font-family:"Share Tech Mono"!important}
+.th-ep .tl{columns:3;list-style:none;padding:0}.th-ep .tl li{border:1px solid #00e5ff33!important;margin:0 0 .6rem;padding:1.2rem .5rem!important;text-align:center;font-size:2rem!important;background:#00e5ff0a;break-inside:avoid;transition:.3s}
+.th-ep .tl li:before{display:block;font-size:.8rem;color:#ff3355!important;margin:0 0 .3rem!important}.th-ep .tl li:hover{background:#b3001b44;transform:translateY(-3px);box-shadow:0 0 20px #00e5ff55}
+.th-ep .ban{background:#011418;border-color:#00e5ff;color:#9ff7ff}.th-ep p,.th-ep li,.th-ep dd,.th-ep .lead{color:#c9fbff}.th-ep .m,.th-ep dt{color:#ff5570!important}
+@media(max-width:700px){.th-ep .tl{columns:2}}
+@media(prefers-reduced-motion:reduce){.th *,.th:before,.thbg{animation:none!important}}

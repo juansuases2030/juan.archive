@@ -1,0 +1,54 @@
+/* Inicio — refuerzo de UI: paneles glossy (Smosh), ventana tipo AOL, tabs, enlaces 88x31 */
+body.pg-index .home-main{padding-bottom:1.2rem!important}
+/* paneles con brillo de cristal */
+body.pg-index .wt{position:relative;display:flex;align-items:center;gap:.3rem;text-shadow:0 1px 1px #0a3a6a99!important}
+body.pg-index .wt:after{content:"";position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(#ffffff77,#ffffff11);pointer-events:none}
+body.pg-index .w{border-color:#6fb4e6;box-shadow:0 3px 10px #1f7fc933,inset 0 1px 0 #fff,inset 0 0 0 1px #ffffffaa;transition:box-shadow .2s}
+body.pg-index .w:hover{box-shadow:0 5px 16px #1f7fc955,inset 0 1px 0 #fff}
+/* hero: banner + diálogo AOL */
+.hero2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:1rem;align-items:stretch}
+.hero2 .banner{height:auto;min-height:250px}
+.aol{display:flex;flex-direction:column;border:2px solid #0a246a;border-radius:6px 6px 3px 3px;box-shadow:4px 4px 0 #0a246a33,0 8px 24px #1f7fc955;overflow:hidden;background:#d4d0c8}
+.aol-tb{display:flex;align-items:center;gap:.2rem;padding:.2rem .4rem;color:#fff;font:bold 12px var(--ui);background:linear-gradient(90deg,#0a246a,#3a6ea5 65%,#a6caf0)}
+.aol-tb span{flex:1}.aol-tb i{font-style:normal;display:grid;place-items:center;width:16px;height:14px;background:#d4d0c8;color:#000;border:1px outset #fff;font-size:10px;line-height:1}
+.aol-body{position:relative;flex:1;padding:1rem;color:#fff;overflow:hidden;
+ background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='40' viewBox='0 0 160 40'%3E%3Cpath d='M0 20 Q20 6 40 20 T80 20 T120 20 T160 20' fill='none' stroke='%23ffffff' stroke-opacity='.25' stroke-width='2'/%3E%3Cpath d='M0 32 Q20 18 40 32 T80 32 T120 32 T160 32' fill='none' stroke='%23ffffff' stroke-opacity='.15' stroke-width='2'/%3E%3C/svg%3E") 0 0/160px 40px,
+ radial-gradient(ellipse at 20% 0,#bff4ff 0,transparent 55%),
+ linear-gradient(#5ec8f2,#1d78c9 55%,#0b3f8f)}
+.aol-body h2{margin:0 0 .4rem;font:italic 700 1.7rem var(--serif);color:#fff!important;text-shadow:0 2px 0 #0a3a8f,0 0 14px #7fd3ff!important}
+.aol-mas{position:absolute;right:.4rem;bottom:.2rem;height:92px;width:auto;opacity:.95;mix-blend-mode:normal;filter:drop-shadow(0 4px 6px #0a246a88)}
+.aol-mail{margin:.2rem 0 .8rem;padding:.4rem .6rem;max-width:80%;background:#ffffffdd;color:#0a246a;border:1px solid #fff;border-radius:4px;font:12px var(--ui);box-shadow:inset 0 0 0 1px #9cc8ea}
+.aol-mail small{color:#35557a;font-size:11px}
+.aol-btns{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;max-width:80%}
+.aol-btns a,.bevel{display:block;text-align:center;padding:.4rem .6rem;color:#000!important;text-decoration:none;font:bold 12px var(--ui);background:#d4d0c8;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:inset -1px -1px #808080,inset 1px 1px #dfdfdf;cursor:pointer}
+.aol-btns a:hover,.bevel:hover{background:#e6e3dc}.aol-btns a:active,.bevel:active{border-color:#404040 #fff #fff #404040;box-shadow:inset 1px 1px #808080}
+.aol-btns a:first-letter{text-decoration:underline}
+/* login box estilo foro */
+.loginbox label{display:block;font:bold 11px var(--ui);margin-bottom:.25rem;color:#16497e}
+.loginbox select{width:100%;padding:.3rem;border:1px solid #8bbbe0;border-radius:3px;background:#fff;color:#1f3a5c;font:12px var(--ui);margin-bottom:.4rem}
+.loginbox .bevel{display:inline-block;width:auto;padding:.3rem 1.2rem;margin-bottom:.4rem}
+/* etapas / proyectos con miniaturas */
+.cat.etapas li,.cat.thumbs li{align-items:center;gap:.5rem}.cat.etapas li:before,.cat.thumbs li:before{content:none}
+.cat.etapas img,.cat.thumbs img{width:34px;height:34px;object-fit:cover;border-radius:5px;border:1px solid #9cc8ea;box-shadow:0 1px 3px #0003;flex:none}
+.cat.etapas b{flex:1}
+/* tabs beveled */
+.tabbed .tabs{display:flex;gap:2px;padding:.45rem .6rem 0;background:linear-gradient(#d9efff,#bfe3fb);border-bottom:1px solid #6fb4e6}
+.tabbed .tabs button{padding:.35rem 1rem;font:bold 11px var(--ui);color:#1d4f80;cursor:pointer;border:1px solid #8bbbe0;border-bottom:0;border-radius:8px 8px 0 0;background:linear-gradient(#fff,#d6ecfb);position:relative;top:1px}
+.tabbed .tabs button.on{background:#fff;color:#d0438a;box-shadow:inset 0 2px 0 var(--pk)}
+.feed{display:none;list-style:none;margin:0;padding:0}.feed.on{display:block}
+.feed li{display:flex;gap:.7rem;align-items:center;padding:.45rem .2rem;border-bottom:1px dotted #b5dcf5}.feed li:last-child{border:0}
+.feed img,.feed .g{width:46px;height:46px;flex:none;border-radius:6px;object-fit:cover;border:1px solid #9cc8ea;box-shadow:0 1px 4px #3fa9e855}
+.feed .g{display:grid;place-items:center;font-size:22px;color:#3fa9e8;background:radial-gradient(circle,#fff,#d8f1ff)}
+.feed a{font:bold 13px var(--ui);color:#16497e;text-decoration:none}.feed a:hover{color:var(--pk)}.feed small{display:block;font:11px var(--ui);color:var(--mu)}
+/* wiki box */
+.wsearch{display:flex;gap:.3rem;margin-bottom:.5rem}.wsearch input{flex:1;min-width:0;padding:.3rem .6rem;border:1px solid #8bbbe0;border-radius:99px;font:12px var(--ui);background:#fff;color:#1f3a5c}.wsearch .bevel{padding:.2rem .7rem}
+.chips{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.6rem}.chips a{padding:.15rem .6rem;border:1px solid #9cc8ea;border-radius:99px;background:linear-gradient(#fff,#dff1ff);font:11px var(--ui);text-decoration:none;color:#1d4f80}.chips a:hover{border-color:var(--pk);color:#d0438a}
+.feat1+p.sm{margin-top:.5rem}
+.badges a{border-radius:3px;box-shadow:inset 0 1px 0 #fff}.badges a:hover{background:linear-gradient(#ffd6ef,#ff9fd1);border-color:#e0458f}
+/* franja de enlaces 88x31 */
+.webring{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:1rem 0 .2rem;padding:.8rem;border:1px solid #6fb4e6;border-radius:8px;background:repeating-linear-gradient(45deg,#e8f7ff 0 8px,#f4fbff 8px 16px)}
+.b88{display:grid;place-items:center;width:88px;height:31px;text-decoration:none;font:bold 10px var(--ui);color:#fff!important;text-shadow:0 1px 0 #0006;border:1px solid #0006;box-shadow:inset 0 1px 0 #fff8,inset 0 -1px 0 #0003,1px 1px 0 #0003;text-align:center;line-height:1.05}
+.b88:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.b88.bc{background:linear-gradient(#59b9d6,#1da0c3 50%,#14819e 51%,#2ab3d6)}.b88.sp{background:linear-gradient(#37d46c,#1db954 50%,#169c46 51%,#25c85d)}.b88.yt{background:linear-gradient(#ff6b6b,#e62117 50%,#c4160d 51%,#f03a30)}.b88.wk{background:linear-gradient(#ffb0dc,#ff6fb5 50%,#f0509f 51%,#ff8cc6)}.b88.gm{background:linear-gradient(#444,#111 50%,#000 51%,#2a2a2a);color:#7ff3ff!important}.b88.dl{background:linear-gradient(#a58cff,#7656e0 50%,#5f3fc4 51%,#8c6cf0)}.b88.pe{background:linear-gradient(#fff 0 33%,#d91023 33% 66%,#fff 66%);color:#7a0a14!important;text-shadow:none;background:linear-gradient(90deg,#d91023 0 33%,#fff 33% 66%,#d91023 66%);color:#111!important;text-shadow:0 0 3px #fff}
+@media(max-width:980px){.hero2{grid-template-columns:1fr}.aol-btns,.aol-mail{max-width:100%}.aol-mas{display:none}}

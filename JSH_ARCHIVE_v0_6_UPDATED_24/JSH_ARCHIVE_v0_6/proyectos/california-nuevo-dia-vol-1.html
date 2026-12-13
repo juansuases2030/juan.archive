@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>★ CALIFORNIA NUEVO DIA, Vol. 1 ★ J.SH ARCHIVE ★</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/themes.css">
+<style>
+  /* === RANCIA MODE === */
+  body.pg-cali {
+    background: #000080 !important;
+    background-image: 
+      radial-gradient(circle at 20% 30%, #ff00aa33 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, #00ffcc22 0%, transparent 45%),
+      repeating-linear-gradient(0deg, transparent, transparent 2px, #00000022 2px, #00000022 4px) !important;
+    color: #ffff00 !important;
+    font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive, system-ui !important;
+  }
+  body.pg-cali .sky { display: none !important; }
+  body.pg-cali .top {
+    background: linear-gradient(to bottom, #c0c0c0, #808080) !important;
+    border-bottom: 4px ridge #fff !important;
+    box-shadow: none !important;
+  }
+  body.pg-cali .top a, body.pg-cali .top .logo {
+    color: #000080 !important;
+    text-shadow: 1px 1px 0 #fff !important;
+    font-family: "Comic Sans MS", cursive !important;
+  }
+  body.pg-cali .logo img { filter: hue-rotate(40deg) contrast(1.2); }
+  body.pg-cali main {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 12px;
+  }
+  body.pg-cali .crumbs {
+    background: #000;
+    color: #0f0;
+    font-family: "Courier New", monospace;
+    padding: 4px 8px;
+    border: 2px inset #333;
+    margin-bottom: 16px;
+  }
+  body.pg-cali .crumbs a { color: #0ff; }
+
+  /* banner rancio */
+  .cali-banner {
+    background: #ff00aa;
+    border: 6px ridge #ffff00;
+    text-align: center;
+    padding: 10px;
+    margin-bottom: 18px;
+    box-shadow: 8px 8px 0 #000;
+  }
+  .cali-banner h1 {
+    margin: 0;
+    font-size: 2.4rem;
+    color: #fff;
+    text-shadow: 3px 3px 0 #000, -1px -1px 0 #00f;
+    letter-spacing: 2px;
+    animation: blink 1.4s step-end infinite;
+  }
+  @keyframes blink {
+    50% { opacity: 0.55; }
+  }
+  .cali-banner .sub {
+    color: #ffff00;
+    font-size: 1.1rem;
+    margin-top: 4px;
+  }
+
+  /* layout principal tipo webring */
+  .cali-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 700px) {
+    .cali-grid { grid-template-columns: 1fr; }
+  }
+
+  /* sidebar rancia */
+  .cali-side {
+    background: #000040;
+    border: 4px ridge #c0c0c0;
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+  .cali-side h3 {
+    background: #c0c0c0;
+    color: #000;
+    margin: -10px -10px 10px;
+    padding: 6px;
+    text-align: center;
+    font-size: 1rem;
+    border-bottom: 2px solid #000;
+  }
+  .cali-side .counter {
+    background: #000;
+    color: #0f0;
+    font-family: "Courier New", monospace;
+    text-align: center;
+    padding: 8px;
+    border: 2px inset #333;
+    margin: 12px 0;
+  }
+  .cali-side .webring {
+    background: #ffffcc;
+    border: 3px solid #000;
+    padding: 8px;
+    margin-top: 12px;
+    color: #000;
+    text-align: center;
+  }
+  .cali-side .webring a {
+    color: #0000ee;
+    display: block;
+    margin: 3px 0;
+  }
+  .cali-side .webring a:hover {
+    color: #ff0000;
+    background: #ffff00;
+  }
+
+  /* cover + info */
+  .cali-main {
+    background: #000060;
+    border: 5px ridge #ff00aa;
+    padding: 14px;
+  }
+  .cali-cover {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .cali-cover img {
+    max-width: 100%;
+    width: 340px;
+    border: 8px ridge #c0c0c0;
+    box-shadow: 6px 6px 0 #000;
+    image-rendering: auto;
+  }
+  .cali-cover .caption {
+    font-size: 0.8rem;
+    color: #0ff;
+    margin-top: 6px;
+    font-family: "Courier New", monospace;
+  }
+
+  .cali-info {
+    background: #ffffee;
+    color: #000;
+    border: 3px solid #000;
+    padding: 12px;
+    margin-bottom: 16px;
+  }
+  .cali-info h2 {
+    margin: 0 0 8px;
+    color: #c00080;
+    font-size: 1.4rem;
+  }
+  .cali-info dl {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 4px 10px;
+    margin: 0;
+  }
+  .cali-info dt { font-weight: bold; color: #000080; }
+  .cali-info dd { margin: 0; }
+
+  /* tracklist rancia */
+  .cali-tracks {
+    background: #001020;
+    border: 4px double #00ffaa;
+    padding: 12px;
+  }
+  .cali-tracks h2 {
+    color: #00ffaa;
+    text-align: center;
+    margin: 0 0 12px;
+    text-shadow: 0 0 8px #00ffaa;
+    font-size: 1.3rem;
+  }
+  .cali-tracks ol {
+    columns: 2;
+    gap: 18px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: t;
+  }
+  @media (max-width: 600px) {
+    .cali-tracks ol { columns: 1; }
+  }
+  .cali-tracks li {
+    counter-increment: t;
+    padding: 5px 0;
+    border-bottom: 1px dotted #00ffaa55;
+    color: #eeffee;
+    font-size: 0.92rem;
+  }
+  .cali-tracks li:before {
+    content: counter(t, decimal-leading-zero) ".";
+    color: #ff00aa;
+    margin-right: 8px;
+    font-family: "Courier New", monospace;
+  }
+  .cali-tracks li:hover {
+    background: #ff00aa22;
+    color: #fff;
+  }
+
+  /* footer rancio */
+  .cali-footer {
+    margin-top: 20px;
+    background: #c0c0c0;
+    border: 3px ridge #fff;
+    padding: 10px;
+    text-align: center;
+    color: #000;
+    font-size: 0.8rem;
+  }
+  .cali-footer marquee {
+    background: #000;
+    color: #0f0;
+    padding: 4px;
+    margin-bottom: 8px;
+  }
+  .cali-footer a { color: #0000ee; }
+
+  /* under construction */
+  .under {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffff00;
+    color: #000;
+    border: 3px solid #f00;
+    padding: 8px;
+    margin: 14px 0;
+    font-weight: bold;
+  }
+  .under img {
+    width: 48px;
+    height: 48px;
+    image-rendering: pixelated;
+  }
+
+  /* best viewed */
+  .bestview {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.75rem;
+    margin-top: 16px;
+    font-family: "Courier New", monospace;
+  }
+</style>
+<link rel="stylesheet" href="../css/player.css"></head>
+<body data-root="../" class="pg-proyectos pg-cali">
+<header class="top">
+  <a class="logo" href="../index.html"><img class="mascot" src="../assets/img/jsh-mascota.gif" alt="">J.SH<sup>ARCHIVE v0.6</sup></a>
+  <button class="menu" aria-label="Menú">☰</button>
+  <nav>
+    <a href="../index.html">Inicio</a>
+    <a href="../discografia.html">Discografía</a>
+    <a href="../wiki.html">Wiki</a>
+    <a href="../biografia.html">Sobre J.SH</a>
+    <a href="../juego.html">GAMES</a>
+    <a href="../delechiwa.html">Delechiwa</a>
+  </nav>
+  <input class="gsearch" type="search" placeholder="buscar en el archivo…" aria-label="Buscar">
+  <div class="gres"></div>
+</header>
+
+<main>
+  <p class="crumbs"><a href="../index.html">Inicio</a> / <a href="../discografia.html">Discografía</a> / CALIFORNIA NUEVO DIA, Vol. 1</p>
+
+  <div class="cali-banner">
+    <h1>★ CALIFORNIA NUEVO DIA ★</h1>
+    <div class="sub">Vol. 1 · 31 de diciembre de 2025 · J.SH</div>
+  </div>
+
+  <div class="under">
+    <span style="font-size:2rem">🚧</span>
+    <div>
+      UNDER CONSTRUCTION<br>
+      <small>esta página fue hecha a las 3am con el espíritu de 2004</small>
+    </div>
+    <span style="font-size:2rem">🚧</span>
+  </div>
+
+  <div class="cali-grid">
+    <!-- SIDEBAR -->
+    <aside class="cali-side">
+      <h3>★ NAV ★</h3>
+      <div style="text-align:center;margin:8px 0">
+        <img src="../assets/img/california/california_thumb.jpg" alt="cover" style="width:100%;border:3px solid #fff;image-rendering:auto">
+      </div>
+
+      <div class="counter">
+        VISITAS:<br>
+        <span style="font-size:1.4rem">000042069</span>
+      </div>
+
+      <div class="webring">
+        <b>★ WEBRING ★</b><br>
+        <a href="../proyectos/morir-morden-v5.html">← MORIR. MORDEN</a>
+        <a href="../wiki.html">[ Ring Hub ]</a>
+        <hr style="border-color:#000;margin:6px 0">
+        <a href="../index.html">[ Random ]</a>
+      </div>
+
+      <div style="margin-top:14px;text-align:center;color:#0ff;font-size:0.75rem;font-family:monospace">
+        BEST VIEWED IN<br>
+        INTERNET EXPLORER 6<br>
+        800×600<br>
+        <span style="color:#f0f">★ FLASH REQUIRED ★</span>
+      </div>
+
+      <div style="margin-top:12px;background:#ffff00;color:#000;padding:6px;border:2px solid #f00;text-align:center;font-size:0.8rem">
+        ⚠ SI VES ESTO<br>
+        YA ES DEMASIADO TARDE
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="cali-main">
+      <div class="cali-cover">
+        <img src="../assets/img/california/california_web.jpg" alt="CALIFORNIA NUEVO DIA, Vol. 1" data-lb>
+        <div class="caption">// california_nuevo_dia_vol1.jpg · 31/12/2025 · no se aceptan reembolsos</div>
+      </div>
+
+      <div class="cali-info">
+        <h2>★ INFORMACIÓN DEL ÁLBUM ★</h2>
+        <dl>
+          <dt>Título</dt><dd>CALIFORNIA NUEVO DIA, Vol. 1</dd>
+          <dt>Fecha</dt><dd>31 de diciembre de 2025</dd>
+          <dt>Formato</dt><dd>Álbum</dd>
+          <dt>Etapa</dt><dd>J.SH</dd>
+          <dt>Estado</dt><dd>Lanzamiento oficial</dd>
+        </dl>
+        <p style="margin:10px 0 0;font-size:0.95rem">
+          Un álbum que aparece cuando nadie lo pide. Contiene mapaches, osos, días de mantes y la extraña casa de la infancia. 
+          No es California. Es peor. Es mejor. Es <b>CALIFORNIA NUEVO DIA</b>.
+        </p>
+      </div>
+
+      <div id="jsh-player" data-id="california-nuevo-dia-vol-1"></div>
+      <div class="cali-tracks">
+        <h2>★ TRACKLIST OFICIAL ★</h2>
+        <ol>
+          <li>Mapache78</li>
+          <li>Nuevo otra vez</li>
+          <li>cambia al mundo</li>
+          <li>lleva a tu mama a brasil</li>
+          <li>dddd</li>
+          <li>Tu y yo</li>
+          <li>JUAN_KILLS_BEAR_FROM_BEAR_ALPHA.</li>
+          <li>chica azul</li>
+          <li>diciembre</li>
+          <li>tiempos simples</li>
+          <li>DJ CD HOMBRE</li>
+          <li>CD HIT</li>
+          <li>solo suéltalo on</li>
+          <li>PiSKEK</li>
+          <li>Buen dia</li>
+          <li>Dias de mantes</li>
+          <li>instrumental y caos</li>
+          <li>OMA</li>
+          <li>Desintegrate</li>
+          <li>en mi alma 2</li>
+          <li>X.2</li>
+          <li>Clock</li>
+          <li>lacey</li>
+          <li>Extraña casa de mi infancia cienos</li>
+          <li>Juan suarez and WeW and soso fantasy yeah fish</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="cali-footer">
+    <marquee behavior="scroll" direction="left" scrollamount="4">
+      ★★★ BIENVENIDO AL ARCHIVO J.SH ★★★ SI ESTÁS LEYENDO ESTO ES PORQUE YA ES DEMASIADO TARDE ★★★ CALIFORNIA NUEVO DIA VOL.1 ★★★ NO HAY SALIDA ★★★
+    </marquee>
+    <div>
+      J.SH ARCHIVE v0.6 · Juan Enrique Josué Suárez Hernández · Pisco, Perú<br>
+      <a href="../index.html">[ volver al inicio ]</a> · 
+      <a href="../discografia.html">[ discografía ]</a> · 
+      <a href="../wiki.html">[ wiki ]</a>
+    </div>
+    <div class="bestview">
+      This page best viewed with Netscape Navigator 4.7 · 800x600 · 16-bit color<br>
+      © 2025-2026 J.SH · All rights reserved · No rights reserved · Whatever
+    </div>
+  </div>
+</main>
+
+<footer style="display:none"></footer>
+<button class="up" aria-label="Volver arriba">↑</button>
+<div class="lb" hidden>
+  <button class="lbx" aria-label="Cerrar">×</button>
+  <img alt="">
+  <p></p>
+</div>
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script><script src="../js/audio.js"></script><script src="../js/player.js"></script>
+</body>
+</html>

@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GAMES — J.SH ARCHIVE</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* ===== WORLDS CHAT / ACTIVE WORLDS UI ===== */
+  :root {
+    --wc-bg: #c0c0c0;
+    --wc-face: #d4d0c8;
+    --wc-dark: #808080;
+    --wc-light: #ffffff;
+    --wc-shadow: #404040;
+    --wc-title: #000080;
+    --wc-text: #000000;
+    --wc-panel: #000040;
+  }
+
+  body.pg-games {
+    background: #008080 !important;
+    background-image: none !important;
+    font-family: "MS Sans Serif", "Microsoft Sans Serif", Tahoma, sans-serif !important;
+    color: var(--wc-text);
+    margin: 0;
+    padding: 8px;
+    min-height: 100vh;
+  }
+  body.pg-games .sky { display: none !important; }
+  body.pg-games .top {
+    background: var(--wc-face) !important;
+    border: 2px solid;
+    border-color: var(--wc-light) var(--wc-shadow) var(--wc-shadow) var(--wc-light) !important;
+    box-shadow: none !important;
+    margin-bottom: 8px;
+    padding: 4px 8px !important;
+  }
+  body.pg-games .top a, body.pg-games .logo {
+    color: #000 !important;
+    text-shadow: none !important;
+    font-family: "MS Sans Serif", Tahoma, sans-serif !important;
+    font-size: 12px !important;
+  }
+  body.pg-games .logo img { height: 20px; filter: none; }
+  body.pg-games .gsearch { display: none; }
+  body.pg-games footer { display: none; }
+  body.pg-games .up { display: none; }
+
+  /* Window frame */
+  .wc-window {
+    background: var(--wc-face);
+    border: 2px solid;
+    border-color: var(--wc-light) var(--wc-shadow) var(--wc-shadow) var(--wc-light);
+    max-width: 980px;
+    margin: 0 auto;
+    box-shadow: 2px 2px 0 #00000044;
+  }
+  .wc-titlebar {
+    background: linear-gradient(90deg, #000080, #1084d0);
+    color: #fff;
+    padding: 3px 6px;
+    font-size: 12px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: default;
+  }
+  .wc-titlebar .btns {
+    display: flex;
+    gap: 2px;
+  }
+  .wc-titlebar .btn {
+    width: 16px;
+    height: 14px;
+    background: var(--wc-face);
+    border: 1px solid;
+    border-color: var(--wc-light) var(--wc-shadow) var(--wc-shadow) var(--wc-light);
+    font-size: 9px;
+    line-height: 12px;
+    text-align: center;
+    color: #000;
+    padding: 0;
+  }
+  .wc-menubar {
+    background: var(--wc-face);
+    border-bottom: 1px solid var(--wc-dark);
+    padding: 2px 4px;
+    font-size: 11px;
+  }
+  .wc-menubar span {
+    padding: 2px 8px;
+    cursor: default;
+  }
+  .wc-menubar span:hover {
+    background: #000080;
+    color: #fff;
+  }
+
+  /* Main layout like Worlds */
+  .wc-body {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 0;
+    min-height: 420px;
+  }
+  @media (max-width: 700px) {
+    .wc-body { grid-template-columns: 1fr; }
+  }
+
+  /* 3D / view area */
+  .wc-view {
+    background: #000020;
+    border: 2px inset #808080;
+    margin: 4px;
+    position: relative;
+    min-height: 280px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #c0c0ff;
+    text-align: center;
+    padding: 16px;
+  }
+  .wc-view h1 {
+    font-size: 28px;
+    color: #ffff00;
+    text-shadow: 2px 2px 0 #000, 0 0 12px #ff00aa;
+    margin: 0 0 8px;
+    font-family: "Comic Sans MS", cursive;
+  }
+  .wc-view .intro {
+    max-width: 480px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #e0e0ff;
+    background: #00000088;
+    padding: 12px;
+    border: 1px solid #404080;
+  }
+  .wc-view .status {
+    position: absolute;
+    bottom: 4px;
+    left: 6px;
+    font-size: 10px;
+    color: #00ff00;
+    font-family: "Courier New", monospace;
+  }
+
+  /* Right panel */
+  .wc-side {
+    background: var(--wc-face);
+    border-left: 1px solid var(--wc-dark);
+    padding: 4px;
+    font-size: 11px;
+  }
+  .wc-side .panel {
+    background: #fff;
+    border: 2px inset #808080;
+    margin-bottom: 6px;
+    padding: 4px;
+  }
+  .wc-side .panel h3 {
+    margin: 0 0 4px;
+    font-size: 11px;
+    background: #000080;
+    color: #fff;
+    padding: 2px 4px;
+  }
+  .wc-side .panel ul {
+    margin: 0;
+    padding: 0 0 0 14px;
+    list-style: square;
+  }
+  .wc-side .panel li {
+    margin: 2px 0;
+    cursor: pointer;
+  }
+  .wc-side .panel li:hover {
+    background: #000080;
+    color: #fff;
+  }
+  .wc-side .panel li.active {
+    background: #000080;
+    color: #fff;
+  }
+
+  /* Chat area */
+  .wc-chat {
+    border-top: 1px solid var(--wc-dark);
+    background: var(--wc-face);
+    padding: 4px;
+  }
+  .wc-chatlog {
+    background: #000;
+    color: #0f0;
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    height: 110px;
+    overflow-y: auto;
+    border: 2px inset #808080;
+    padding: 4px 6px;
+    margin-bottom: 4px;
+  }
+  .wc-chatlog .sys { color: #888; }
+  .wc-chatlog .user { color: #0ff; }
+  .wc-chatlog .npc { color: #f0f; }
+  .wc-inputrow {
+    display: flex;
+    gap: 4px;
+  }
+  .wc-inputrow input {
+    flex: 1;
+    font-size: 12px;
+    border: 2px inset #808080;
+    padding: 3px 6px;
+    background: #fff;
+    font-family: "MS Sans Serif", Tahoma, sans-serif;
+  }
+  .wc-inputrow button {
+    font-size: 11px;
+    padding: 2px 12px;
+    background: var(--wc-face);
+    border: 2px solid;
+    border-color: var(--wc-light) var(--wc-shadow) var(--wc-shadow) var(--wc-light);
+    cursor: pointer;
+  }
+  .wc-inputrow button:active {
+    border-color: var(--wc-shadow) var(--wc-light) var(--wc-light) var(--wc-shadow);
+  }
+
+  /* Game detail popup */
+  .wc-detail {
+    display: none;
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 320px;
+    background: var(--wc-face);
+    border: 2px solid;
+    border-color: var(--wc-light) var(--wc-shadow) var(--wc-shadow) var(--wc-light);
+    z-index: 20;
+    padding: 0;
+    box-shadow: 4px 4px 0 #00000066;
+  }
+  .wc-detail.show { display: block; }
+  .wc-detail .tb {
+    background: #000080;
+    color: #fff;
+    padding: 3px 6px;
+    font-size: 11px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+  }
+  .wc-detail .content {
+    padding: 10px;
+    font-size: 12px;
+  }
+  .wc-detail { color:#000; text-align:left; }
+  .wc-detail .content b { color: #000080; }
+
+  /* Bottom status */
+  .wc-statusbar {
+    background: var(--wc-face);
+    border-top: 1px solid var(--wc-dark);
+    padding: 2px 6px;
+    font-size: 10px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+
+  /* ===== INTRO + DELECHIWA CD LOADER ===== */
+  .wc-view { min-height: 340px; }
+  .ov { position:absolute; inset:0; z-index:30; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#000; color:#fff; overflow:hidden; }
+  .ov[hidden] { display:none; }
+  .ov .skip { position:absolute; right:8px; bottom:8px; z-index:3; font:11px "MS Sans Serif",Tahoma,sans-serif; padding:2px 10px; background:var(--wc-face); color:#000; border:2px solid; border-color:var(--wc-light) var(--wc-shadow) var(--wc-shadow) var(--wc-light); cursor:pointer; }
+
+  /* intro slides */
+  #intro-ov { background: radial-gradient(ellipse at 50% 40%, #1a0a4a 0%, #05061a 70%); }
+  #intro-ov::after { content:""; position:absolute; inset:0; background:repeating-linear-gradient(0deg,#0000 0 2px,#0000002e 2px 3px); pointer-events:none; }
+  .sl { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:16px; text-align:center; opacity:0; transform:scale(1.04); transition:opacity .6s, transform 2.6s linear; }
+  .sl.on { opacity:1; transform:scale(1); }
+  .sl small { font:11px "Courier New",monospace; color:#7fdcff; letter-spacing:.25em; text-transform:uppercase; }
+  .sl h2 { margin:0; font:900 34px/1 "Comic Sans MS",cursive; color:#ffff00; text-shadow:2px 2px 0 #000, 0 0 14px #ff00aa; }
+  .sl p { margin:0; max-width:380px; font-size:13px; color:#e0e0ff; }
+  .sl img.cv-i { width:120px; border:3px solid #fff; box-shadow:0 0 0 2px #000, 0 0 22px #ff3cf0, 6px 6px 0 #00e5ff55; image-rendering:auto; }
+  .dots { position:absolute; left:8px; bottom:12px; display:flex; gap:5px; z-index:3; }
+  .dots i { width:8px; height:8px; background:#ffffff33; border:1px solid #fff; }
+  .dots i.on { background:#ffff00; }
+
+  /* CD loader */
+  #ld-ov { background: radial-gradient(ellipse at 50% 45%, #0b1d63 0%, #02030f 65%); }
+  .ld-wrap { position:relative; width:260px; height:150px; display:flex; align-items:center; justify-content:center; }
+  .ld-ring { position:absolute; left:-12px; right:-12px; top:30px; height:90px; border-radius:50%; border:4px solid transparent; border-top-color:#38b6ff; border-bottom-color:#ff3cf0; transform:rotate(-14deg); filter:drop-shadow(0 0 6px #38b6ff); animation:ringp 3s ease-in-out infinite; }
+  @keyframes ringp { 50% { transform:rotate(-8deg) scale(1.04); } }
+  .ld-word { position:relative; font:italic 900 32px/1 Georgia,"Times New Roman",serif; letter-spacing:.14em; color:#fff; text-shadow:0 0 10px #38b6ff, 2px 2px 0 #000; }
+  .ld-word sup { font-size:12px; }
+  .cd { width:92px; height:92px; border-radius:50%; margin:16px 0 6px; position:relative; animation:spin 1.1s linear infinite;
+    background:conic-gradient(from 0deg,#8ff,#f8f,#ff9,#9f9,#8cf,#f9c,#8ff);
+    -webkit-mask:radial-gradient(circle,#0000 0 11px,#000 12px); mask:radial-gradient(circle,#0000 0 11px,#000 12px);
+    box-shadow:0 0 18px #38b6ff; }
+  .cd::after { content:""; position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle,#0000 0 22px,#ffffff44 23px 24px,#0000 25px); }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .ld-now { font:12px "Courier New",monospace; color:#7fdcff; letter-spacing:.2em; }
+  .ld-title { font:bold 13px "MS Sans Serif",Tahoma,sans-serif; color:#ffff00; margin:2px 0 8px; min-height:16px; }
+  .ld-bar { width:260px; height:14px; border:2px solid #fff; padding:1px; display:flex; gap:2px; background:#000; }
+  .ld-bar i { flex:1; background:#ffffff1a; }
+  .ld-bar i.on { background:linear-gradient(#7fdcff,#2a7bff); }
+  .ld-pct { font:11px "Courier New",monospace; color:#fff; margin-top:4px; }
+
+  /* games panel */
+  .gtile { display:flex; gap:6px; align-items:center; padding:3px; cursor:pointer; border:1px solid transparent; }
+  .gtile:hover, .gtile.active { background:#000080; color:#fff; }
+  .gtile img { width:56px; height:60px; object-fit:cover; border:2px solid #000; flex:none; }
+  .gtile b { display:block; font-size:12px; }
+  .gtile span { font-size:10px; opacity:.8; }
+  .wc-detail .gcover { float:left; width:96px; margin:0 10px 6px 0; border:2px solid #000; }
+  .wc-detail .play { clear:both; display:block; margin-top:8px; width:100%; font:bold 12px "MS Sans Serif",Tahoma,sans-serif; padding:4px; background:var(--wc-face); border:2px solid; border-color:var(--wc-light) var(--wc-shadow) var(--wc-shadow) var(--wc-light); cursor:pointer; }
+  .wc-detail .play:active { border-color:var(--wc-shadow) var(--wc-light) var(--wc-light) var(--wc-shadow); }
+  @media (prefers-reduced-motion: reduce) { .cd, .ld-ring { animation:none; } .sl { transition:opacity .2s; } }
+
+
+  /* game mode (interfaz del juego) */
+  #gm { position:fixed; inset:0; z-index:1000; background:#050810; display:flex; flex-direction:column; }
+  #gm[hidden] { display:none; }
+  #gm .gbar { flex:none; display:flex; align-items:center; gap:8px; padding:3px 8px; background:#000; border-bottom:1px solid #1a3a48; font:12px "Courier New",monospace; color:#7ef0e8; }
+  #gm .gbar b { flex:1; letter-spacing:.2em; }
+  #gm .gbar button, #gm .gbar a { font:11px "Courier New",monospace; color:#d2f0f4; background:#0e1a22; border:1px solid #2a5a6a; padding:3px 10px; cursor:pointer; text-decoration:none; }
+  #gm .gbar button:hover, #gm .gbar a:hover { border-color:#3de0d0; color:#3de0d0; }
+  #gm iframe { flex:1; width:100%; border:0; background:#050810; }
+  .crumbs { display: none; }
+</style>
+</head>
+<body data-root="" class="pg-games">
+<header class="top">
+  <a class="logo" href="index.html"><img class="mascot" src="assets/img/jsh-mascota.gif" alt="">J.SH<sup>ARCHIVE v0.6</sup></a>
+  <button class="menu" aria-label="Menú">☰</button>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="discografia.html">Discografía</a>
+    <a href="wiki.html">Wiki</a>
+    <a href="biografia.html">Sobre J.SH</a>
+    <a href="juego.html" aria-current="page">GAMES</a>
+    <a href="delechiwa.html">Delechiwa</a>
+  </nav>
+</header>
+
+<div class="wc-window">
+  <div class="wc-titlebar">
+    <span>★ Worlds Chat(tm) Gold — GAMES · J.SH ARCHIVE</span>
+    <div class="btns">
+      <div class="btn">_</div>
+      <div class="btn">□</div>
+      <div class="btn">×</div>
+    </div>
+  </div>
+  <div class="wc-menubar">
+    <span onclick="playIntro(true)" title="Ver la intro otra vez">File ▸ Intro</span>
+    <span>Options</span>
+    <span>People</span>
+    <span>Places</span>
+    <span>Help</span>
+  </div>
+
+  <div class="wc-body">
+    <!-- VIEWPORT -->
+    <div class="wc-view" id="view">
+      <!-- INTRO + LOADER overlays -->
+      <div class="ov" id="intro-ov" hidden>
+        <div id="slides"></div>
+        <div class="dots" id="dots"></div>
+        <button class="skip" onclick="skipIntro()">Saltar ▸</button>
+      </div>
+      <div class="ov" id="ld-ov" hidden>
+        <div class="ld-wrap"><div class="ld-ring"></div><div class="ld-word">DELECHIWA<sup>®</sup></div></div>
+        <div class="cd"></div>
+        <div class="ld-now" id="ld-now">NOW LOADING</div>
+        <div class="ld-title" id="ld-title"></div>
+        <div class="ld-bar" id="ld-bar"></div>
+        <div class="ld-pct" id="ld-pct">0%</div>
+      </div>
+
+      <h1>GAMES</h1>
+      <div class="intro" id="intro">
+        Bienvenido al sector de juegos del archivo J.SH.<br><br>
+        Aquí viven los juegos del universo J.SH y <b>Delechiwa</b>.<br><br>Elige un juego en el panel <b>Games</b>, o escríbele a <b>Newcast</b> en el chat si necesitas ayuda.
+      </div>
+      <div class="status">LOCATION: Ice Plain · Connected · Protocol v1.7</div>
+
+      <!-- detail popup -->
+      <div class="wc-detail" id="detail">
+        <div class="tb">
+          <span id="detail-title">Game</span>
+          <span style="cursor:pointer" onclick="closeDetail()">×</span>
+        </div>
+        <div class="content" id="detail-body"></div>
+      </div>
+    </div>
+
+    <!-- SIDE PANEL -->
+    <div class="wc-side">
+
+      <div class="panel">
+        <h3>Games</h3>
+        <div id="games-list"></div>
+      </div>
+      <div class="panel">
+        <h3>Places</h3>
+        <ul>
+          <li onclick="say('Teleported to Ice Plain.')">Ice Plain</li>
+          <li onclick="say('Teleported to Newcast4000X.')">Newcast4000X</li>
+          <li onclick="say('Access denied. Area not published.')">Final Zone</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Online</h3>
+        <ul>
+          <li style="color:#080">● Newcast (bot de ayuda)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAT -->
+  <div class="wc-chat">
+    <div class="wc-chatlog" id="chatlog">
+      <div class="sys">* Connected to GAMES server *</div>
+      <div class="sys">* Welcome to the J.SH game archive *</div>
+      <div class="user">&lt;Newcast&gt; Hola, soy Newcast, el bot de ayuda. Escribe /help o pregúntame lo que quieras.</div>
+    </div>
+    <div class="wc-inputrow">
+      <input type="text" id="chatinput" placeholder="Say:" maxlength="200" autocomplete="off">
+      <button onclick="sendChat()">Say</button>
+      <button onclick="sendChat('wave')">Wave</button>
+    </div>
+  </div>
+
+  <div class="wc-statusbar">
+    <span>TELEPORT: ready</span>
+    <span>USERS: 2</span>
+    <span>J.SH ARCHIVE v0.6</span>
+  </div>
+</div>
+
+<div id="gm" hidden>
+  <div class="gbar"><button onclick="exitGame()">◄ VOLVER A GAMES</button><b id="gm-title"></b><a id="gm-new" target="_blank" rel="noopener">↗ PESTAÑA NUEVA</a></div>
+  <iframe id="gm-frame" title="Juego" allow="fullscreen; autoplay; gamepad; accelerometer; gyroscope"></iframe>
+</div>
+
+<script>
+function say(text, cls = "sys") {
+  const log = document.getElementById("chatlog");
+  const div = document.createElement("div");
+  div.className = cls;
+  div.textContent = text;
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+}
+
+function closeDetail() {
+  document.getElementById("detail").classList.remove("show");
+}
+
+/* ---- Newcast: bot de ayuda ---- */
+function newcast(msg) {
+  const m = msg.toLowerCase();
+  const has = (...w) => w.some(x => m.includes(x));
+  if (has("hola", "hello", "buenas", "hey")) return "Hola, soy Newcast. Puedo ayudarte con los juegos, Delechiwa y el archivo. Escribe /help.";
+  if (has("dystopia", "dystopya", "jugar", "juego", "play")) return "Elige DYSTOPIA en el panel Games: se carga el CD y aparece su ficha con el botón JUGAR.";
+  if (has("delechiwa", "sello")) return "Delechiwa es el sello independiente de J.SH: comunidad en 2024, sello en 2026. Su historia está en la pestaña Delechiwa.";
+  if (has("j.sh", "jsh", "autor", "quien", "quién")) return "J.SH es un proyecto artístico independiente de Perú: música, producción, experimentación sonora y universos ficticios. Más en la pestaña Sobre J.SH.";
+  if (has("musica", "música", "disco", "album", "álbum", "ep", "canci")) return "Toda la música está en la pestaña Discografía, con filtros por año, tipo y estado.";
+  if (has("intro", "presenta")) return "Para ver la intro otra vez usa el menú File ▸ Intro, arriba a la izquierda.";
+  if (has("carga", "cd", "load")) return "La pantalla de carga es el disco Delechiwa: aparece al abrir la página y cada vez que eliges un juego.";
+  if (has("ayuda", "help", "como", "cómo", "?")) return "Prueba: /games, /intro, /who, o pregunta por DYSTOPIA, Delechiwa, J.SH o la música.";
+  return "No entendí eso. Escribe /help para ver lo que puedo responder.";
+}
+
+function sendChat(preset) {
+  const input = document.getElementById("chatinput");
+  const msg = preset === "wave" ? "/wave" : input.value.trim();
+  if (!msg) return;
+  input.value = "";
+  const low = msg.toLowerCase();
+
+  if (low === "/wave") {
+    say("<You> waves.", "user");
+    say("* Newcast waves back *", "npc");
+    return;
+  }
+  say("<You> " + msg, "user");
+  if (low === "/help") {
+    say("Commands: /help  /wave  /who  /games  /intro  — o escribe una pregunta.", "sys");
+    return;
+  }
+  if (low === "/who") { say("Online: Newcast (bot de ayuda)", "sys"); return; }
+  if (low === "/games") { say("Juegos: " + GAMES.map(g => g.name).join(", "), "sys"); return; }
+  if (low === "/intro") { playIntro(true); return; }
+  setTimeout(() => say("<Newcast> " + newcast(msg), "npc"), 350 + Math.random() * 500);
+}
+
+document.getElementById("chatinput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") sendChat();
+});
+
+/* ===== GAMES + INTRO + LOADER ===== */
+// Para agregar un juego: añade un objeto aquí. "url" = ruta del HTML del juego (ej: "games/dystopia/index.html").
+const GAMES = [
+  {
+    id: "dystopia",
+    name: "DYSTOPIA",
+    tag: "Survival horror · Exploración 3D",
+    img: "assets/img/games/dystopia_cover.jpg",
+    desc: "Juego de survival horror y exploración en 3D del universo J.SH. Se juega desde el navegador.",
+    url: "games/dystopia/index.html"
+  }
+];
+
+const $id = (i) => document.getElementById(i);
+let introTimer = null, loadTimer = null, introDone = null;
+
+function renderGames() {
+  $id("games-list").innerHTML = GAMES.map(g =>
+    `<div class="gtile" data-g="${g.id}"><img src="${g.img}" alt="${g.name}"><div><b>${g.name}</b><span>${g.tag}</span></div></div>`
+  ).join("");
+  $id("games-list").onclick = (e) => {
+    const t = e.target.closest(".gtile");
+    if (t) openGame(t.dataset.g);
+  };
+}
+
+/* ---- Intro: presentación de los juegos ---- */
+function playIntro(force) {
+  let seen = false;
+  try { seen = sessionStorage.getItem("jshIntroSeen") === "1"; } catch (e) {}
+  if (seen && !force) return;
+  const slides = [
+    `<small>J.SH ARCHIVE presenta</small><h2>GAMES</h2><p>Los juegos del universo J.SH y Delechiwa.</p>`
+  ].concat(GAMES.map(g =>
+    `<small>Ahora en el archivo</small><img class="cv-i" src="${g.img}" alt=""><h2>${g.name}</h2><p>${g.tag}</p>`
+  )).concat([
+    `<small>Delechiwa CD</small><h2>INSERT DISC</h2><p>Elige un juego en el panel <b>Games</b> para cargarlo.</p>`
+  ]);
+  $id("slides").innerHTML = slides.map(h => `<div class="sl">${h}</div>`).join("");
+  $id("dots").innerHTML = slides.map(() => "<i></i>").join("");
+  const els = [...document.querySelectorAll("#slides .sl")], dots = [...document.querySelectorAll("#dots i")];
+  $id("intro-ov").hidden = false;
+  let n = 0;
+  const show = () => {
+    els.forEach((el, k) => el.classList.toggle("on", k === n));
+    dots.forEach((d, k) => d.classList.toggle("on", k === n));
+  };
+  show();
+  clearInterval(introTimer);
+  introTimer = setInterval(() => {
+    n++;
+    if (n >= els.length) { skipIntro(); return; }
+    show();
+  }, 2400);
+}
+
+function skipIntro() {
+  clearInterval(introTimer);
+  if ($id("intro-ov").hidden) return;
+  $id("intro-ov").hidden = true;
+  try { sessionStorage.setItem("jshIntroSeen", "1"); } catch (e) {}
+  runLoader("J.SH ARCHIVE · GAMES", null);
+}
+
+/* ---- Carga estilo CD (Delechiwa) ---- */
+function runLoader(title, done) {
+  const bar = $id("ld-bar");
+  if (!bar.children.length) bar.innerHTML = "<i></i>".repeat(20);
+  const blocks = [...bar.children];
+  blocks.forEach(b => b.classList.remove("on"));
+  $id("ld-title").textContent = title;
+  $id("ld-now").textContent = "READING DISC...";
+  $id("ld-pct").textContent = "0%";
+  $id("ld-ov").hidden = false;
+  clearInterval(loadTimer);
+  let p = 0;
+  loadTimer = setInterval(() => {
+    p = Math.min(100, p + 2 + Math.random() * 6);
+    const k = Math.floor(p / 5);
+    blocks.forEach((b, i) => b.classList.toggle("on", i < k));
+    $id("ld-pct").textContent = Math.floor(p) + "%";
+    if (p > 55) $id("ld-now").textContent = "NOW LOADING";
+    if (p >= 100) {
+      clearInterval(loadTimer);
+      $id("ld-now").textContent = "READY";
+      setTimeout(() => { $id("ld-ov").hidden = true; if (done) done(); }, 350);
+    }
+  }, 90);
+}
+
+/* ---- Abrir juego ---- */
+function openGame(id) {
+  const g = GAMES.find(x => x.id === id);
+  if (!g) return;
+  document.querySelectorAll(".gtile").forEach(t => t.classList.toggle("active", t.dataset.g === id));
+  say("* Inserting disc: " + g.name + " *", "sys");
+  runLoader(g.name, () => {
+    $id("detail-title").textContent = g.name;
+    $id("detail-body").innerHTML =
+      `<img class="gcover" src="${g.img}" alt="${g.name}"><b>${g.name}</b><br>${g.tag}<br><br>${g.desc}` +
+      `<button class="play" onclick="playGame('${g.id}')">▶ JUGAR</button>`;
+    $id("detail").classList.add("show");
+  });
+}
+
+function playGame(id) {
+  const g = GAMES.find(x => x.id === id);
+  if (!g) return;
+  if (!g.url) { say("* " + g.name + ": archivo del juego aún no enlazado. *", "sys"); return; }
+  say("* Booting " + g.name + "... *", "sys");
+  closeDetail();
+  runLoader(g.name, () => {
+    $id("gm-title").textContent = g.name;
+    $id("gm-new").href = g.url;
+    $id("gm-frame").src = g.url;
+    $id("gm").hidden = false;
+    document.body.style.overflow = "hidden";
+  });
+}
+
+function exitGame() {
+  $id("gm").hidden = true;
+  $id("gm-frame").src = "about:blank";
+  document.body.style.overflow = "";
+  say("* Disc ejected. Back to GAMES. *", "sys");
+}
+addEventListener("keydown", (e) => { if (e.key === "Escape" && !$id("gm").hidden && !document.pointerLockElement) exitGame(); });
+
+renderGames();
+playIntro(false);
+</script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
